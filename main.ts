@@ -16,11 +16,13 @@ import { VIEWS, cubeFromView, mapBack } from './orient.ts';
 
 // How many viewpoints to try (the first is the cube as given) and how many
 // search nodes each viewpoint may spend looking for a shorter solution.
-// Measured on the practice set: 8 views at 2M nodes score 681,194 against
-// the house baseline's 564,967, in about 24 seconds including table setup
-// (12 views reach 684,838 but take 34s, too close to the 60s wall budget).
+// Measured on the practice set: 6 views at 2M nodes score 676,332 against
+// the house baseline's 564,967, in about 21 seconds including table setup.
+// (8 views reach 681,194 but take 24-27s — past the kit's guidance to keep
+// the slowest run near a third of the 60s wall budget, since the final set
+// is a new draw and the server sandbox can run slower than this machine.)
 // Overridable for testing via RUBIKS_VIEWS / RUBIKS_NODES.
-const N_VIEWS = Number(process.env.RUBIKS_VIEWS ?? 8);
+const N_VIEWS = Number(process.env.RUBIKS_VIEWS ?? 6);
 const NODES_PER_VIEW = Number(process.env.RUBIKS_NODES ?? 2_000_000);
 // The safety pass may spend this many nodes finding any solution at all.
 const SAFETY_NODES = 20_000_000;
